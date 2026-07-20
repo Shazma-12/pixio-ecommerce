@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --color-linen: #faf7f2;
+  --color-ink: #1f2420;
+  --color-pine: #2f4f3d;
+  --color-pine-dark: #1d3227;
+  --color-sienna: #c1613c;
+  --color-clay: #e7ded2;
+  --color-stone: #8b8378;
+  --color-cream-card: #f2ede3;
+}
+
+@theme inline {
+  --color-linen: var(--color-linen);
+  --color-ink: var(--color-ink);
+  --color-pine: var(--color-pine);
+  --color-pine-dark: var(--color-pine-dark);
+  --color-sienna: var(--color-sienna);
+  --color-clay: var(--color-clay);
+  --color-stone: var(--color-stone);
+  --color-cream-card: var(--color-cream-card);
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-utility: "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+    monospace;
+}
+
+body {
+  background: var(--color-linen);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-utility {
+  font-family: var(--font-utility);
+}
+
+.marquee-track {
+  animation: marquee 26s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+.price-stamp {
+  transform: rotate(-6deg);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 3px;
+}
